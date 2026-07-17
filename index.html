@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Afterhours — a focus tracker for night coders</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a href="index.html" class="logo">afterhours<span class="dot">.</span></a>
+    <nav class="main-nav">
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#stats">Numbers</a>
+        <a href="#get-started">Pricing</a>
+      </div>
+      <a href="login.html" class="btn btn-ghost">Log in</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow"><span class="pulse"></span> currently 11:47 PM somewhere</span>
+        <h1>Built for the hours <span>everyone else is asleep.</span></h1>
+        <p class="hero-sub">Afterhours logs your coding sessions the moment you start typing — no timers to remember, no forms to fill in. Just a quiet record of what you actually shipped, and when.</p>
+        <div class="hero-actions">
+          <a href="login.html" class="btn btn-primary">Start a session</a>
+          <a href="#features" class="btn btn-ghost">See how it works</a>
+        </div>
+        <p class="hero-note">Free for solo devs. No card required.</p>
+      </div>
+
+      <div class="log-card" aria-hidden="true">
+        <div class="log-card-bar">
+          <span class="dot-btn"></span>
+          <span class="dot-btn"></span>
+          <span class="dot-btn"></span>
+          <span class="title">session.log</span>
+        </div>
+        <div class="log-body" id="logBody"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="stats" id="stats">
+    <div class="wrap">
+      <div>
+        <div class="stat-value">2,140<span class="unit">+</span></div>
+        <div class="stat-label">devs tracking sessions</div>
+      </div>
+      <div>
+        <div class="stat-value">38<span class="unit">min</span></div>
+        <div class="stat-label">avg. deep-focus block</div>
+      </div>
+      <div>
+        <div class="stat-value">11pm–2am</div>
+        <div class="stat-label">peak logging window</div>
+      </div>
+      <div>
+        <div class="stat-value">0<span class="unit">s</span></div>
+        <div class="stat-label">setup time</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <div class="wrap">
+      <div class="section-head">
+        <span class="eyebrow">how it works</span>
+        <h2>Three things it actually does</h2>
+        <p>No dashboards to configure. It watches for activity, tags what kind of work it was, and gets out of your way.</p>
+      </div>
+      <div class="feature-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>
+          </div>
+          <h3>Auto-detects sessions</h3>
+          <p>Starts logging when your editor gets focus, stops when it doesn't. No start/stop button to forget.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 17l6-6-6-6"/><path d="M12 19h8"/></svg>
+          </div>
+          <h3>Tags the work itself</h3>
+          <p>Commits, debugging, reading docs — Afterhours labels each block so your log means something later.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M7 14l4-4 3 3 5-6"/></svg>
+          </div>
+          <h3>Shows your real pattern</h3>
+          <p>A weekly view of when you actually do your best work — not when you think you do.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="get-started">
+    <div class="wrap">
+      <div class="cta-band">
+        <h2>Your next session is already loading.</h2>
+        <p>Create an account and the first log entry writes itself.</p>
+        <div class="hero-actions">
+          <a href="login.html" class="btn btn-primary">Create account</a>
+          <a href="login.html" class="btn btn-ghost">I already have one</a>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <span class="logo" style="font-size:0.95rem;">afterhours<span class="dot">.</span></span>
+    <div class="foot-links">
+      <a href="#features">Features</a>
+      <a href="login.html">Log in</a>
+      <a href="#">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  const entries = [
+    { time: "23:41:02", tag: "start", warn: false, text: "session started · main.py" },
+    { time: "23:52:18", tag: "commit", warn: false, text: "fix: off-by-one in loop guard" },
+    { time: "00:14:33", tag: "focus", warn: false, text: "34m deep-focus block logged" },
+    { time: "00:29:07", tag: "idle", warn: true, text: "idle 6m — coffee break?" },
+    { time: "00:41:55", tag: "commit", warn: false, text: "feat: session tagging v2" },
+  ];
+
+  const body = document.getElementById("logBody");
+  const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  entries.forEach((e, i) => {
+    const line = document.createElement("div");
+    line.className = "log-line";
+    line.style.animationDelay = reduceMotion ? "0s" : `${i * 0.35 + 0.2}s`;
+    line.innerHTML = `
+      <span class="log-time">${e.time}</span>
+      <span class="log-tag${e.warn ? " warn" : ""}">${e.tag}</span>
+      <span class="log-text">${e.text}</span>
+    `;
+    body.appendChild(line);
+  });
+
+  const cursorLine = document.createElement("div");
+  cursorLine.className = "log-line";
+  cursorLine.style.animationDelay = reduceMotion ? "0s" : `${entries.length * 0.35 + 0.2}s`;
+  cursorLine.innerHTML = `<span class="log-time">now</span><span class="cursor"></span>`;
+  body.appendChild(cursorLine);
+</script>
+
+</body>
+</html>

@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Log in — Afterhours</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="auth-shell">
+  <div class="auth-card">
+    <div class="auth-logo">
+      <a href="index.html" class="logo">afterhours<span class="dot">.</span></a>
+    </div>
+    <h1>Welcome back</h1>
+    <p class="auth-sub">Pick up where last night's session left off.</p>
+
+    <div class="error-line" id="errorLine">
+      <span>!</span>
+      <span id="errorText">Check your email and password and try again.</span>
+    </div>
+
+    <form id="loginForm" novalidate>
+      <div class="field">
+        <label for="email">email</label>
+        <div class="input-row">
+          <span class="prompt">&gt;</span>
+          <input type="email" id="email" name="email" placeholder="you@example.com" autocomplete="username" required>
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="password">password</label>
+        <div class="input-row">
+          <span class="prompt">&gt;</span>
+          <input type="password" id="password" name="password" placeholder="••••••••" autocomplete="current-password" required>
+        </div>
+      </div>
+
+      <div class="field-row-between">
+        <label class="checkbox-line">
+          <input type="checkbox" id="remember" name="remember">
+          Keep me logged in
+        </label>
+        <a href="#" class="link-muted">Forgot password?</a>
+      </div>
+
+      <button type="submit" class="btn btn-primary btn-block">Log in</button>
+    </form>
+
+    <div class="divider">or continue with</div>
+
+    <button type="button" class="btn btn-ghost btn-block">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2C6.48 2 2 6.58 2 12.25c0 4.53 2.87 8.37 6.84 9.73.5.1.68-.22.68-.5v-1.75c-2.78.62-3.37-1.37-3.37-1.37-.46-1.2-1.11-1.53-1.11-1.53-.9-.63.07-.62.07-.62 1 .07 1.53 1.05 1.53 1.05.89 1.56 2.34 1.11 2.91.85.09-.66.35-1.11.63-1.37-2.22-.26-4.56-1.14-4.56-5.07 0-1.12.39-2.03 1.03-2.75-.1-.26-.45-1.31.1-2.73 0 0 .84-.27 2.75 1.05a9.4 9.4 0 015 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.42.2 2.47.1 2.73.64.72 1.03 1.63 1.03 2.75 0 3.94-2.34 4.8-4.57 5.06.36.32.68.94.68 1.9v2.82c0 .28.18.61.69.5A10.26 10.26 0 0022 12.25C22 6.58 17.52 2 12 2z"/></svg>
+      GitHub
+    </button>
+
+    <p class="auth-footer-note">New here? <a href="#" class="link-muted">Create an account</a></p>
+  </div>
+</div>
+
+<script>
+  // Demo-only front-end validation — no backend wired up.
+  const form = document.getElementById("loginForm");
+  const errorLine = document.getElementById("errorLine");
+  const errorText = document.getElementById("errorText");
+
+  form.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const email = document.getElementById("email").value.trim();
+    const password = document.getElementById("password").value;
+
+    if (!email || !password) {
+      errorText.textContent = "Both fields are required.";
+      errorLine.classList.add("show");
+      return;
+    }
+
+    errorLine.classList.remove("show");
+    alert("This is a static demo — no account system is connected yet.");
+  });
+</script>
+
+</body>
+</html>
